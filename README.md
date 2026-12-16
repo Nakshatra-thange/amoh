@@ -1,6 +1,6 @@
 # ClinGym
 
-Phase 4 offline environment and verifiers for sequential adult outpatient diagnostic reasoning.
+Phase 5 offline benchmark harness for sequential adult outpatient diagnostic reasoning.
 Synthetic engineering probes only. No clinical use. See the [original proposal](#original-proposal)
 and [phase gates](buildphase.md).
 
@@ -64,6 +64,24 @@ The CLI uses no judge provider. Missing judgments and relevance labels stay
 unknown. The comparison uses scripted mock responses on mechanical probes.
 See the [validation report](docs/verifier_validation.md) and
 [Phase 4 audit](docs/audits/phase_4.md).
+
+## Offline benchmark
+
+Run from the repository root. No credentials or external inference are needed.
+
+```sh
+uv run --locked python scripts/benchmark.py plan
+uv run --locked python scripts/benchmark.py run
+uv run --locked python scripts/benchmark.py recompute
+uv run --locked python scripts/benchmark.py plan --config configs/experiments/live.json
+```
+
+Repeat `run` to resume the same schedule. Use a fresh `--out` directory if
+inputs change. Keep `artifacts/pilot/` private. It contains the frozen plan,
+numbered run records with embedded finalized JSONL, a checksum seal,
+`results.json` and `report.md`. Recompute checks the archives without model
+calls. Live execution is blocked. See the [baseline report](docs/baseline_report.md)
+and [Phase 5 audit](docs/audits/phase_5.md).
 
 ## Original proposal
 

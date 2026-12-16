@@ -7,14 +7,14 @@ from rfc8785 import dumps
 
 from ..dataset import digest
 from ..env import Registry
-from ..trajectory import replay_bytes, replay_with_summary, source_hash
+from ..trajectory import legacy_hash, replay_bytes, replay_with_summary, source_hash
 from ..validation import public_initial, require
 from ..verifiers import verify
 from ..verifiers.judge import PROMPT, RUBRIC, Response
 from . import Config, finalize_step, load_config, summarize
 
 
-def score_header(previous, config, judge):
+def score_header(previous, config, judge, legacy=False):
     require(type(judge) is str and judge.strip(), "missing judge version")
     weights = config.model_dump()
     return dumps(
@@ -22,7 +22,7 @@ def score_header(previous, config, judge):
             type="scoring",
             schema="clingym.scores.v1",
             previous=digest(previous),
-            source_sha256=source_hash(),
+            source_sha256=legacy_hash(4) if legacy else source_hash(),
             judge=judge,
             prompt=PROMPT,
             rubric=dict(RUBRIC),
@@ -35,7 +35,10 @@ def score_header(previous, config, judge):
 
 
 def score_lines(state, end, config, judge, provider=None, archive=None):
-    previous = score_header(end, config, judge)
+    legacy = (
+        archive is not None and json.loads(archive[0])["source_sha256"] != source_hash()
+    )
+    previous = score_header(end, config, judge, legacy)
     yield previous
     vectors = []
     pre = public_initial(state.case)

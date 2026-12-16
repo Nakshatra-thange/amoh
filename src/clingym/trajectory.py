@@ -22,18 +22,37 @@ def source_hash():
     )
 
 
-def legacy_hash():
-    """Reconstruct the Phase 3 tree hash only for the audited prior writer."""
+def legacy_hash(phase=3):
+    """Reconstruct earlier writer trees while checking unchanged sources."""
+    excluded = {"agents", "evals"}
+    if phase == 3:
+        excluded.update(("verifiers", "rewards"))
     root = Path(__file__).parent
     hashes = {
         p.relative_to(root).as_posix(): digest(p.read_bytes())
         for p in root.rglob("*.py")
-        if p.relative_to(root).parts[0] not in ("verifiers", "rewards")
+        if p.relative_to(root).parts[0] not in excluded
     }
     hashes["trajectory.py"] = (
         "1de90b487cbeb17c0164321eabb1d71a5e91b4b50d5c4a6ad7ac043d4bfc4432"
     )
+    if phase == 4:
+        hashes["trajectory.py"] = (
+            "fbceec0b78ff5d382c2c1c7733b70fccb7d70450b0104020606e38a9dd39d82e"
+        )
+        hashes["rewards/ledger.py"] = (
+            "7294fb18dc6a79de57e061a294d59275a640e672c4fe41d381319d97eee4bcf7"
+        )
     return digest(dumps(hashes))
+
+
+def prior_writer(sha):
+    if sha == source_hash():
+        return 0
+    for phase in (3, 4):
+        if sha == legacy_hash(phase):
+            return phase
+    raise ValueError("unknown writer")
 
 
 def header(env, state, policy, *, legacy=False):
@@ -47,7 +66,7 @@ def header(env, state, policy, *, legacy=False):
         case_version=case.version,
         family_id=case.family_id,
         hashes=env.registry.hashes(case.case_id),
-        source_sha256=legacy_hash() if legacy else source_hash(),
+        source_sha256=legacy_hash(legacy) if legacy else source_hash(),
         catalog=env.registry.catalog().model_dump(),
         horizon=case.horizon,
         budget=case.units,
@@ -129,7 +148,7 @@ def replay_bytes(raw, registry=None):
                     env,
                     env.state,
                     meta["policy"],
-                    legacy=meta["source_sha256"] != source_hash(),
+                    legacy=prior_writer(meta["source_sha256"]),
                 )
             )
             == lines[0],

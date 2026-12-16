@@ -1,0 +1,11 @@
+{
+  "version":"pilot.v1","seed":1729,"repetitions":2,
+  "splits":["development","held-out"],
+  "models":[
+    {"kind":"mock","id":"mock.v1","input_rate":0,"output_rate":0},
+    {"kind":"scripted","id":"scripted.v1","input_rate":0,"output_rate":0},
+    {"kind":"random","id":"random.v1","input_rate":0,"output_rate":0}
+  ],
+  "timeout_s":30,"retries":1,"tokens_per_run":46080,
+  "max_input":4096,"max_output":512,"max_requests":420,"max_tokens":1935360,"max_usd":0
+}
