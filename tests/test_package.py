@@ -13,7 +13,7 @@ def test_installed_metadata_matches_project():
     dist = distribution(project["name"])
     assert dist.version == clingym.__version__ == project["version"]
     assert dist.metadata["Requires-Python"] == project["requires-python"]
-    assert not dist.requires
+    assert dist.requires == project["dependencies"]
 
 
 def test_isolated_import_is_quiet(tmp_path):

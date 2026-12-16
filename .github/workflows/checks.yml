@@ -17,4 +17,5 @@ jobs:
       - run: uv run --locked ruff check .
       - run: uv run --locked ruff format --check .
       - run: uv run --locked python -m pytest -q
+      - run: uv run --locked python scripts/validate_dataset.py
       - run: uv build

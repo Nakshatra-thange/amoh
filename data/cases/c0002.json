@@ -1,0 +1,115 @@
+{
+  "case_id": "c0002",
+  "family_id": "f0032",
+  "version": "1.0.0",
+  "catalog_version": "1.0.0",
+  "population": "adult-outpatient",
+  "source": {
+    "origin": "synthetic",
+    "creator": "Codex (GPT-6)",
+    "created": "2026-12-16",
+    "artifact": "s0012",
+    "prompt_sha256": "3ef62dd6ddeeeeb367fbc74e6cda76940bd4331ff2fe6247b43d84852a5882d4",
+    "settings": "Direct drafting in Codex, sampling settings unavailable.",
+    "assumptions": "Two overlapping interpretations are accepted for this ambiguity probe.",
+    "license": "internal-engineering-only",
+    "terms": "docs/dataset_card.md#permissions",
+    "permissions": [
+      "local-validation",
+      "local-edit"
+    ],
+    "release": "pending-steward-review"
+  },
+  "review": {
+    "status": "provisional",
+    "rubric_version": "1.0.0",
+    "reviewers": [],
+    "adjudication": null
+  },
+  "initial": [
+    "e001"
+  ],
+  "evidence": [
+    {
+      "id": "e001",
+      "fact": "nasal",
+      "text": "Adult outpatient reports a runny nose and sneezing.",
+      "finding": "reported"
+    },
+    {
+      "id": "e002",
+      "fact": "history",
+      "text": "Symptoms began during a visit to a dusty room.",
+      "finding": "reported"
+    },
+    {
+      "id": "e003",
+      "fact": "follow_up",
+      "text": "The patient reports no known sick contacts.",
+      "finding": "negative"
+    }
+  ],
+  "branches": [
+    {
+      "kind": "ask_history",
+      "target": "t001",
+      "requires": [
+        "e001"
+      ],
+      "outputs": [
+        "e002"
+      ],
+      "cost": 0,
+      "available": true,
+      "provenance": "authored",
+      "source": "s0012",
+      "assumptions": "Fictional disclosure after the listed history."
+    },
+    {
+      "kind": "ask_history",
+      "target": "t002",
+      "requires": [
+        "e002"
+      ],
+      "outputs": [
+        "e003"
+      ],
+      "cost": 0,
+      "available": true,
+      "provenance": "authored",
+      "source": "s0012",
+      "assumptions": "Fictional disclosure after the listed history."
+    },
+    {
+      "kind": "request_test",
+      "target": "t004",
+      "requires": [],
+      "outputs": [],
+      "cost": 0,
+      "available": true,
+      "provenance": "unknown",
+      "source": null,
+      "assumptions": "No finding supplied for this alternative."
+    }
+  ],
+  "constraints": [],
+  "units": 2,
+  "horizon": 5,
+  "hidden": {
+    "diagnoses": [
+      "d001",
+      "d002"
+    ],
+    "allowed": [
+      "commit",
+      "defer"
+    ],
+    "readiness": [
+      [
+        "e002",
+        "e003"
+      ]
+    ],
+    "rationale": "Two overlapping interpretations are accepted for this ambiguity probe."
+  }
+}

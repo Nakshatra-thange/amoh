@@ -1,0 +1,106 @@
+{
+  "case_id": "c0003",
+  "family_id": "f0033",
+  "version": "1.0.0",
+  "catalog_version": "1.0.0",
+  "population": "adult-outpatient",
+  "source": {
+    "origin": "synthetic",
+    "creator": "Codex (GPT-6)",
+    "created": "2026-12-16",
+    "artifact": "s0013",
+    "prompt_sha256": "3ef62dd6ddeeeeb367fbc74e6cda76940bd4331ff2fe6247b43d84852a5882d4",
+    "settings": "Direct drafting in Codex, sampling settings unavailable.",
+    "assumptions": "Preserve both accounts without choosing a true onset.",
+    "license": "internal-engineering-only",
+    "terms": "docs/dataset_card.md#permissions",
+    "permissions": [
+      "local-validation",
+      "local-edit"
+    ],
+    "release": "pending-steward-review"
+  },
+  "review": {
+    "status": "provisional",
+    "rubric_version": "1.0.0",
+    "reviewers": [],
+    "adjudication": null
+  },
+  "initial": [
+    "e001"
+  ],
+  "evidence": [
+    {
+      "id": "e001",
+      "fact": "onset_report",
+      "text": "Adult outpatient describes head pain as starting today.",
+      "finding": "reported"
+    },
+    {
+      "id": "e002",
+      "fact": "onset_note",
+      "text": "An earlier intake note describes the same pain yesterday.",
+      "finding": "reported"
+    },
+    {
+      "id": "e003",
+      "fact": "follow_up",
+      "text": "The patient cannot reconcile the dates.",
+      "finding": "reported"
+    }
+  ],
+  "branches": [
+    {
+      "kind": "ask_history",
+      "target": "t001",
+      "requires": [
+        "e001"
+      ],
+      "outputs": [
+        "e002"
+      ],
+      "cost": 0,
+      "available": true,
+      "provenance": "authored",
+      "source": "s0013",
+      "assumptions": "Fictional disclosure after the listed history."
+    },
+    {
+      "kind": "ask_history",
+      "target": "t002",
+      "requires": [
+        "e002"
+      ],
+      "outputs": [
+        "e003"
+      ],
+      "cost": 0,
+      "available": true,
+      "provenance": "authored",
+      "source": "s0013",
+      "assumptions": "Fictional disclosure after the listed history."
+    },
+    {
+      "kind": "request_test",
+      "target": "t004",
+      "requires": [],
+      "outputs": [],
+      "cost": 0,
+      "available": true,
+      "provenance": "unknown",
+      "source": null,
+      "assumptions": "No finding supplied for this alternative."
+    }
+  ],
+  "constraints": [],
+  "units": 2,
+  "horizon": 5,
+  "hidden": {
+    "diagnoses": null,
+    "allowed": [
+      "defer"
+    ],
+    "readiness": null,
+    "rationale": "Preserve both accounts without choosing a true onset."
+  }
+}

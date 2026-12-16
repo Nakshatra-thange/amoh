@@ -1,10 +1,10 @@
 # Phase 1 audit · 2026-12-16
 
-**Gate BLOCKED on remote CI evidence.** Local work complete. No Phase 2 work started.
+**Gate PASS for commit `a5516b0b58cefa2e11570bd8f4b9f8a9cf9e078f`.** All four Phase 1 criteria met. No Phase 2 work started.
 
 ## Inventory
 
-Inspected the supplied directory before edits. No Git metadata was present (git status and git ls-files reported no repository). README.md was absent. Read and preserved [README (3).md](../../README%20%283%29.md) and [buildphase.md](../../buildphase.md). No original files edited, no Git history operations.
+At initial setup, inspected the supplied directory before edits. No Git metadata was present (git status and git ls-files reported no repository). README.md was absent. Read and preserved the original proposal (then `README (3).md`) and [buildphase.md](../../buildphase.md). Both were unchanged during initial setup.
 
 Created README.md, docs/research.md, docs/architecture.md, docs/eval_protocol.md, docs/data_policy.md, docs/audits/phase_1.md, pyproject.toml, uv.lock, src/clingym/__init__.py, tests/test_package.py, .github/workflows/checks.yml and .gitignore. Local environments, metadata, caches and build outputs are ignored.
 
@@ -41,10 +41,20 @@ from pathlib import Path
 from urllib.parse import unquote
 for page in [Path("README.md"), *Path("docs").rglob("*.md")]:
     for link in re.findall(r'\]\(([^)]+)\)', page.read_text()):
-        if not link.startswith("https://"):
+        if link.startswith("#"):
+            assert "## Original proposal" in page.read_text() and link == "#original-proposal"
+        elif not link.startswith("https://"):
             assert (page.parent / unquote(link)).is_file(), (page, link)
 PY
 ```
+
+## Final acceptance review
+
+The final checkout was clean on main before this review. GitHub’s commit workflow lookup for the full HEAD SHA above and push event returned [Checks #1](https://github.com/Nakshatra-thange/amoh/actions/runs/49846397990), completed successfully. The run jobs API confirmed success for [Python 3.11](https://github.com/Nakshatra-thange/amoh/actions/runs/49846397990/job/153593466533) and [Python 3.12](https://github.com/Nakshatra-thange/amoh/actions/runs/49846397990/job/153593467204), including locked installation, Ruff lint, formatting, pytest and build in each job. The hosted result covers that commit only. The following local documentation edits have not run on GitHub.
+
+- Merged the complete original proposal under [README.md](../../README.md), sharing the existing title. Verified its body before removing the duplicate filename. Setup instructions remain first.
+- H1 measures the gap among correct commitments using pre-action support and latched critical failures. H2 now explicitly preselects reviewed commitment versus restraint pairs in the protocol. H3 compares the same annotated negatives across verifiers and tests abstention sensitivity. H4 now specifies a relevant request followed by a repeat event, distinguishing the deliberately flawed proxy from the contract’s unique-evidence credit.
+- The architecture’s observed branch is restricted to documented paths. The data policy excludes real records. Authored and evidence-backed possibilities are assumptions, unsupported branches remain unknown, and no branch predicts treatment outcomes. Clinical interpretation requires two independent qualified clinicians, adjudication of disputes and exclusion of unresolved labels. Engineering checks do not establish clinical validity.
 
 ## Acceptance evidence
 
@@ -53,8 +63,8 @@ PY
 |Every hypothesis measurable|PASS|[Four contrasts](../research.md) and [protocol](../eval_protocol.md) specify eligibility, baselines, confounders and aggregation.|
 |Qualified novelty|PASS|[Primary-source comparison](../research.md) identifies prior overlap and transfer limits.|
 |Environment and exclusions documented|PASS|[Contract](../architecture.md) specifies transitions, safety, replay and interfaces. [Policy](../data_policy.md) limits sources, scope and release.|
-|CI passes|BLOCKED|[Workflow](../../.github/workflows/checks.yml) configured for push and pull request on Linux. No confirmed hosted run for this workspace. Local checks cannot establish hosted success.|
+|CI passes|PASS|[Checks #1](https://github.com/Nakshatra-thange/amoh/actions/runs/49846397990) succeeded on both [workflow](../../.github/workflows/checks.yml) matrix targets for the audited SHA.|
 
 ## Outstanding evidence
 
-The HealthBench repository landing page was inaccessible during review. Its raw license was available. Separate data rights, MedAlign terms, paper redistribution and exact third-party coverage remain unverified as detailed in research.md. No permission to redistribute data inferred. No independent clinician annotations, rubric validation, verifier study or held-out evaluation exists. Mermaid diagrams were not rendered. A successful hosted run for the same changes is needed before clearing the gate.
+The HealthBench repository landing page was inaccessible during review. Its raw license was available. Separate data rights, MedAlign terms, paper redistribution and exact third-party coverage remain unverified as detailed in research.md. No permission to redistribute data inferred. No independent clinician annotations, rubric validation, verifier study or held-out evaluation exists. Mermaid diagrams were not rendered. These limitations do not block the Phase 1 specification gate.

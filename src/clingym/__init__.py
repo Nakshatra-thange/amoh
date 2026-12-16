@@ -1,4 +1,4 @@
-"""ClinGym research package. No clinical or simulation interface yet."""
+"""ClinGym research package. Synthetic environment for offline engineering only."""
 
 from importlib.metadata import version
 

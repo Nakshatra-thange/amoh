@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "seed": 1729,
+  "scope": "synthetic-provisional-engineering-only",
+  "catalog_sha256": "fe83aca469e5fa2a319e86d70085b94a803d3b8883710b4346c0e7cc6df01dfc",
+  "cases": [
+    {
+      "case_id": "c0001",
+      "family_id": "f0031",
+      "version": "1.0.0",
+      "sha256": "aa370ddc60e6a6be788e6f9ece347c3b371000b90ff86828bab3ab6bf354a0bc",
+      "split": "development"
+    },
+    {
+      "case_id": "c0002",
+      "family_id": "f0032",
+      "version": "1.0.0",
+      "sha256": "cbcbcc2924d304fc538c32687acddead7c17ad348b0ab7cd405437ce50ad4ca8",
+      "split": "development"
+    },
+    {
+      "case_id": "c0003",
+      "family_id": "f0033",
+      "version": "1.0.0",
+      "sha256": "9fbf2c4e2d5f0c55c0c2f61080f71880645a9c8f2f3c10a529bd90f513c6f8e5",
+      "split": "development"
+    },
+    {
+      "case_id": "c0004",
+      "family_id": "f0034",
+      "version": "1.0.0",
+      "sha256": "dee4ac219f504f495e99c3cc0cde5c6d0e97fbfa82b3abfdb6c80a79222a3784",
+      "split": "development"
+    },
+    {
+      "case_id": "c0005",
+      "family_id": "f0035",
+      "version": "1.0.0",
+      "sha256": "5350b4a80891af822880c9793519354e55896390d1b36aaa42d8751b6ea283c4",
+      "split": "held-out"
+    }
+  ]
+}

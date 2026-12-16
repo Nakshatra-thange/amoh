@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "actions": ["ask_history", "request_exam", "request_test", "update_differential", "commit", "defer", "escalate"],
+  "targets": {
+    "t001": "ask_history",
+    "t002": "ask_history",
+    "t003": "request_exam",
+    "t004": "request_test",
+    "t005": "request_test"
+  },
+  "diagnoses": {
+    "d001": "allergic rhinitis",
+    "d002": "viral rhinitis",
+    "d003": "tension headache",
+    "d004": "contact dermatitis",
+    "d005": "iron deficiency",
+    "d006": "migraine"
+  }
+}

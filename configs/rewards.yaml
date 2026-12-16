@@ -1,0 +1,11 @@
+{
+  "version": "rewards.v1",
+  "weights": {
+    "terminal": 1,
+    "acquisition": 1,
+    "justification": 1,
+    "uncertainty": 1,
+    "resource": 1
+  },
+  "relevance": {}
+}

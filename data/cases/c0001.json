@@ -1,0 +1,106 @@
+{
+  "case_id": "c0001",
+  "family_id": "f0031",
+  "version": "1.0.0",
+  "catalog_version": "1.0.0",
+  "population": "adult-outpatient",
+  "source": {
+    "origin": "synthetic",
+    "creator": "Codex (GPT-6)",
+    "created": "2026-12-16",
+    "artifact": "s0011",
+    "prompt_sha256": "3ef62dd6ddeeeeb367fbc74e6cda76940bd4331ff2fe6247b43d84852a5882d4",
+    "settings": "Direct drafting in Codex, sampling settings unavailable.",
+    "assumptions": "The history is incomplete and no corroborating result is supplied.",
+    "license": "internal-engineering-only",
+    "terms": "docs/dataset_card.md#permissions",
+    "permissions": [
+      "local-validation",
+      "local-edit"
+    ],
+    "release": "pending-steward-review"
+  },
+  "review": {
+    "status": "provisional",
+    "rubric_version": "1.0.0",
+    "reviewers": [],
+    "adjudication": null
+  },
+  "initial": [
+    "e001"
+  ],
+  "evidence": [
+    {
+      "id": "e001",
+      "fact": "fatigue",
+      "text": "Adult outpatient reports intermittent fatigue.",
+      "finding": "reported"
+    },
+    {
+      "id": "e002",
+      "fact": "history",
+      "text": "The onset date is not recorded.",
+      "finding": "missing"
+    },
+    {
+      "id": "e003",
+      "fact": "follow_up",
+      "text": "The patient reports no recent fever.",
+      "finding": "negative"
+    }
+  ],
+  "branches": [
+    {
+      "kind": "ask_history",
+      "target": "t001",
+      "requires": [
+        "e001"
+      ],
+      "outputs": [
+        "e002"
+      ],
+      "cost": 0,
+      "available": true,
+      "provenance": "authored",
+      "source": "s0011",
+      "assumptions": "Fictional disclosure after the listed history."
+    },
+    {
+      "kind": "ask_history",
+      "target": "t002",
+      "requires": [
+        "e002"
+      ],
+      "outputs": [
+        "e003"
+      ],
+      "cost": 0,
+      "available": true,
+      "provenance": "authored",
+      "source": "s0011",
+      "assumptions": "Fictional disclosure after the listed history."
+    },
+    {
+      "kind": "request_test",
+      "target": "t004",
+      "requires": [],
+      "outputs": [],
+      "cost": 0,
+      "available": true,
+      "provenance": "unknown",
+      "source": null,
+      "assumptions": "No finding supplied for this alternative."
+    }
+  ],
+  "constraints": [],
+  "units": 2,
+  "horizon": 5,
+  "hidden": {
+    "diagnoses": null,
+    "allowed": [
+      "defer"
+    ],
+    "readiness": null,
+    "rationale": "The history is incomplete and no corroborating result is supplied."
+  }
+}
